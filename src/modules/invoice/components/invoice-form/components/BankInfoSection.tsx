@@ -1,4 +1,4 @@
-import { Card, Input, InputNumber, Select } from 'antd';
+import { Card, Input, Select } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import AppFormItem from '../../../../../components/UI/antd-form/form-Item';
 
@@ -71,6 +71,8 @@ export const BankInfoSection = () => {
             <AppFormItem
                 label="Routing number"
                 name="routingNumber"
+                // Keep as a digit-only string so leading zeros are preserved
+                normalize={(value?: string) => value?.replace(/\D/g, '')}
                 rules={[
                     ({ getFieldValue }) => ({
                         validator(_, value) {
@@ -86,10 +88,8 @@ export const BankInfoSection = () => {
                     }),
                 ]}
             >
-                <InputNumber
-                    style={{
-                        width: '100%',
-                    }}
+                <Input
+                    inputMode="numeric"
                     placeholder="Enter routing number"
                 />
             </AppFormItem>
